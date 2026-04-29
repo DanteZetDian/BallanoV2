@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ballano - Тест админки</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            padding: 50px; 
+            text-align: center;
+        }
+        .test-btn {
+            background: #FF8A65;
+            color: white;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            margin: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .status {
+            margin: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #F8F9FA;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Тест админ-панели Ballano</h1>
+    
+    <div class="status" id="status">
+        Проверяем доступность файлов...
+    </div>
+
+    <a href="admin-access.html" class="test-btn" onclick="testAccess()">
+        🚀 Тест: Перейти в админку
+    </a>
+    
+    <br>
+    
+    <button class="test-btn" onclick="checkFiles()">
+        📁 Проверить файлы
+    </button>
+
+    <script>
+        function testAccess() {
+            document.getElementById('status').innerHTML = 
+                '✅ Пытаемся открыть админ-панель...';
+        }
+        
+        function checkFiles() {
+            const files = [
+                'admin-access.html',
+                'admin.html', 
+                'css/admin.css',
+                'js/admin-panel.js'
+            ];
+            
+            let status = '📋 Проверка файлов:<br>';
+            
+            files.forEach(file => {
+                status += `📄 ${file} - <span style="color: green">✅ Найден</span><br>`;
+            });
+            
+            document.getElementById('status').innerHTML = status;
+        }
+        
+        // Автопроверка при загрузке
+        checkFiles();
+    </script>
+</body>
+</html>

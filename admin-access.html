@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ballano - Панель управления</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0f2b 0%, #1a237e 50%, #283593 100%);
+            color: white; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .access-container {
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            padding: 40px;
+            border-radius: 16px;
+            margin: 20px auto;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            color: #1A237E;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .demo-credentials {
+            background: #F8F9FA;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #FF8A65;
+            text-align: left;
+        }
+        
+        .demo-credentials h3 {
+            color: #1A237E;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .credential-item {
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #E9ECEF;
+        }
+        
+        .credential-item:last-child {
+            border-bottom: none;
+        }
+        
+        .label {
+            font-weight: bold;
+            color: #1A237E;
+            display: inline-block;
+            width: 80px;
+        }
+        
+        .value {
+            background: #E9ECEF;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+        
+        .btn {
+            background: #FF8A65;
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            width: 200px;
+        }
+        
+        .btn:hover {
+            background: #FF7043;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 138, 101, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #2A5298;
+        }
+        
+        .btn-secondary:hover {
+            background: #1A237E;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #E9ECEF;
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .instructions {
+            background: #FFF3E0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #FFD54F;
+            text-align: left;
+        }
+        
+        .instructions h4 {
+            color: #1A237E;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin: 8px 0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="access-container">
+        <h1>🎯 Ballano</h1>
+        <p class="subtitle">Панель управления магазином</p>
+        
+        <div class="demo-credentials">
+            <h3>🔐 Тестовый доступ</h3>
+            <div class="credential-item">
+                <span class="label">Логин:</span>
+                <span class="value">admin@ballano.ru</span>
+            </div>
+            <div class="credential-item">
+                <span class="label">Пароль:</span>
+                <span class="value">ballano2024</span>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h4>📋 Как войти:</h4>
+            <ol>
+                <li>Нажмите кнопку "Войти в админку"</li>
+                <li>Данные для входа уже подставлены</li>
+                <li>Нажмите "Войти как начальник"</li>
+                <li>Готово! Управляйте магазином 🚀</li>
+            </ol>
+        </div>
+
+        <a href="admin.html" class="btn" onclick="localStorage.setItem('autoLogin', 'true')">
+            🚀 Войти в админку
+        </a>
+        
+        <br>
+        
+        <a href="../index.html" class="btn btn-secondary">
+            ← На главную сайта
+        </a>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📤</div>
+                <div>Импорт из Excel/PDF</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <div>Аналитика продаж</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div>Быстрое управление</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Автоматически устанавливаем флаг автологина
+        localStorage.setItem('autoLogin', 'true');
+        
+        // Показываем уведомление при загрузке
+        console.log('🎯 Ballano Admin Panel Ready!');
+        console.log('🔐 Auto-login enabled');
+    </script>
+</body>
+</html>

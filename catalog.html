@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров - Ballano | Детская одежда и пуховики</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js"></script>
+    <style>
+        /* Стили для модального окна фильтров */
+.filters-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1100;
+    animation: fadeIn 0.3s ease;
+}
+
+.filters-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filters-modal-content {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: slideUp 0.3s ease;
+}
+
+.filters-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    background: linear-gradient(135deg, #1a237e, #283593);
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.filters-modal-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.filters-modal-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.filters-modal-close:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.filters-modal-body {
+    padding: 1.5rem;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.filters-modal-footer {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-top: 1px solid #e9ecef;
+    background: #f8f9fa;
+    border-radius: 0 0 12px 12px;
+}
+
+.clear-filters-btn {
+    flex: 1;
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.clear-filters-btn:hover {
+    background: #5a6268;
+}
+
+.apply-filters-btn {
+    flex: 1;
+    background: #1a237e;
+    color: white;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.apply-filters-btn:hover {
+    background: #283593;
+}
+
+/* Кнопка фильтров в управлении */
+.filters-btn {
+    background: #1a237e;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filters-btn:hover {
+    background: #283593;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 35, 126, 0.3);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .filters-modal-content {
+        width: 95%;
+        margin: 1rem;
+    }
+    
+    .filters-modal-body {
+        max-height: 50vh;
+    }
+    
+    .filters-modal-footer {
+        flex-direction: column;
+    }
+}
+        /* Стили для выдвижной панели фильтров */
+        .filters-toggle {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1a237e;
+            color: white;
+            padding: 15px 8px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .filters-toggle:hover {
+            background: #283593;
+            padding-right: 12px;
+        }
+
+        .filters-panel {
+            position: fixed;
+            left: -400px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            z-index: 999;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        .filters-panel.active {
+            left: 0;
+        }
+
+        .filters-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            display: none;
+        }
+
+        .filters-overlay.active {
+            display: block;
+        }
+
+        /* Анимация аккордеона */
+        .filter-group {
+            border-bottom: 1px solid #e9ecef;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+        }
+
+        .filter-header {
+            padding: 15px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #1a237e;
+            font-size: 16px;
+        }
+
+        .filter-header::after {
+            content: '▶';
+            font-size: 12px;
+            transition: transform 0.3s ease;
+            color: #666;
+        }
+
+        .filter-header.active::after {
+            transform: rotate(90deg);
+        }
+
+        .filter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .filter-content.active {
+            max-height: 1000px;
+            padding-bottom: 15px;
+        }
+
+        /* Стили для ползунка цены */
+        .price-slider-container {
+            padding: 20px 0;
+        }
+
+        .price-slider {
+            position: relative;
+            height: 4px;
+            background: #e9ecef;
+            border-radius: 2px;
+            margin: 20px 0;
+        }
+
+        .price-slider .track {
+            position: absolute;
+            height: 100%;
+            background: #1a237e;
+            border-radius: 2px;
+        }
+
+        .price-slider .thumb {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: white;
+            border: 2px solid #1a237e;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .price-inputs {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .price-input {
+            width: 100px;
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .price-separator {
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Стили для цветовых фильтров */
+        .color-filters {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .color-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .color-checkbox {
+            display: none;
+        }
+
+        .color-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .color-checkbox:checked + .color-box {
+            border-color: #1a237e;
+            transform: scale(1.1);
+        }
+
+        .color-checkbox:checked + .color-box::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Стили для размеров */
+        .size-filters {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .size-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .size-checkbox {
+            display: none;
+        }
+
+        .size-box {
+            padding: 10px 5px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .size-checkbox:checked + .size-box {
+            border-color: #1a237e;
+            background: #1a237e;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Стили для брендов */
+        .brand-filters {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .brand-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+
+        .brand-checkbox {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Кнопки фильтров */
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .apply-filters {
+            flex: 1;
+            background: #1a237e;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .apply-filters:hover {
+            background: #283593;
+        }
+
+        .clear-filters {
+            flex: 1;
+            background: #f8f9fa;
+            color: #666;
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .clear-filters:hover {
+            background: #e9ecef;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .filters-toggle {
+                display: none;
+            }
+            
+            .mobile-filters-btn {
+                display: inline-block !important;
+                background: #1a237e;
+                color: white;
+                border: none;
+                padding: 10px 15px;
+                border-radius: 5px;
+                margin-right: 15px;
+                cursor: pointer;
+                font-weight: 500;
+            }
+            
+            .filters-panel {
+                width: 320px;
+                left: -320px;
+                padding: 20px;
+            }
+
+            .color-filters {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .size-filters {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Убираем отступ для секции товаров */
+        .products-section-fullwidth {
+            width: 100%;
+            margin-left: 0;
+        }
+
+        /* Стили для выбранных фильтров */
+        .active-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .active-filter-tag {
+            background: #1a237e;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .remove-filter {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 0;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+                .main-header {
+            z-index: 1100 !important;
+        }
+        
+        .mega-menu {
+            z-index: 1101 !important;
+        }
+        
+        .mega-dropdown {
+            z-index: 1102 !important;
+        }
+        
+        /* Уменьшаем z-index для панели фильтров */
+        .filters-toggle {
+            z-index: 900 !important; /* Было 1000 */
+        }
+        
+        .filters-panel {
+            z-index: 899 !important; /* Было 999 */
+        }
+        
+        .filters-overlay {
+            z-index: 898 !important; /* Было 998 */
+        }
+        
+        /* Гарантируем, что контент не перекрывается */
+        .catalog-main {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .products-section-fullwidth {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 📱 АДАПТИВНЫЙ ФИКС ДЛЯ МОБИЛЬНЫХ */
+        @media (max-width: 768px) {
+            .filters-panel {
+                z-index: 1103 !important; /* На мобильных - поверх всего */
+            }
+            
+            .filters-overlay {
+                z-index: 1102 !important;
+            }
+            
+            .mobile-filters-btn {
+                z-index: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Верхняя панель доверия -->
+    <div class="trust-panel">
+        <div class="container">
+            <div class="trust-items">
+                <span class="trust-delivery">🚚 Бесплатная доставка от 20 000 ₽</span>
+                <span class="trust-rating">⭐ 4.9/5 рейтинг доверия</span>
+                <span class="trust-secure">🔒 Безопасные платежи</span>
+                <span class="trust-phone">📞 8 (800) 555-35-35</span>
+                <span class="trust-marketplaces">🏪 Есть на Wildberries, Ozon, Яндекс.Маркет</span>
+            </div>
+        </div>
+    </div>
+    <!-- Основной хедер -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <h1>Ballano</h1>
+                    <span>Одежда и текстиль оптом и в розницу</span>
+                </div>
+                <div class="client-type">
+                    <select id="clientType">
+                        <option value="retail">Розничный покупатель</option>
+                        <option value="wholesale">Оптовый покупатель</option>
+                    </select>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Поиск пуховиков, одежды...">
+                    <button onclick="performSearch()">Найти</button>
+                </div>
+                <div class="header-actions">
+                    <button class="auth-btn">Вход / Регистрация</button>
+                    <div class="action-icons">
+                        <span class="icon fav-icon">❤️</span>
+                        <span class="icon compare-icon">📊</span>
+                        <span class="icon cart-icon">🛒 <span class="cart-count">0</span></span>
+                    </div>
+                    <a href="admin-access.html" class="admin-access-btn">⚡ Панель управления</a>
+                </div>
+            </div>
+            
+            <!-- Мега-меню -->
+            <nav class="mega-menu">
+                <ul class="main-nav">
+                    <li><a href="index.html">Главная</a></li>
+                    <li class="has-mega">
+                        <a href="catalog.html?category=women">Женские пуховики ▾</a>
+                        <div class="mega-dropdown">
+                            <div class="mega-column">
+                                <h4>👗 По длине</h4>
+                                <a href="catalog.html?category=women&type=short">Короткие</a>
+                                <a href="catalog.html?category=women&type=medium">Средние</a>
+                                <a href="catalog.html?category=women&type=long">Длинные</a>
+                                <a href="catalog.html?category=women&type=demiseason">Демисезонные</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>🎨 По цвету</h4>
+                                <a href="catalog.html?category=women&color=black">Черные</a>
+                                <a href="catalog.html?category=women&color=beige">Бежевые</a>
+                                <a href="catalog.html?category=women&color=blue">Синие</a>
+                                <a href="catalog.html?category=women&color=red">Красные</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>⭐ Премиум</h4>
+                                <a href="catalog.html?category=women&premium=down">С натуральным пухом</a>
+                                <a href="catalog.html?category=women&premium=fur">С мехом</a>
+                                <a href="catalog.html?category=women&premium=designer">Дизайнерские</a>
+                                <a href="catalog.html?category=women&premium=all" class="featured">Все премиум →</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="has-mega">
+                        <a href="catalog.html?category=kids">Детская одежда ▾</a>
+                        <div class="mega-dropdown">
+                            <div class="mega-column">
+                                <h4>🧥 Верхняя одежда</h4>
+                                <a href="catalog.html?category=kids&type=girls">Пуховики для девочек</a>
+                                <a href="catalog.html?category=kids&type=boys">Пуховики для мальчиков</a>
+                                <a href="catalog.html?category=kids&type=jackets">Куртки детские</a>
+                                <a href="catalog.html?category=kids&type=overalls">Комбинезоны</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>👕 Одежда и костюмы</h4>
+                                <a href="catalog.html?category=kids&age=0-2">Для малышей 0-2 года</a>
+                                <a href="catalog.html?category=kids&age=3-6">Для детей 3-6 лет</a>
+                                <a href="catalog.html?category=kids&age=7-12">Для школьников 7-12 лет</a>
+                                <a href="catalog.html?category=kids&type=sets">Комплекты и костюмы</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>🌤️ По сезону</h4>
+                                <a href="catalog.html?category=kids&season=winter">Зимняя коллекция</a>
+                                <a href="catalog.html?category=kids&season=demiseason">Демисезонная</a>
+                                <a href="catalog.html?category=kids&season=spring-autumn">Весна-Осень</a>
+                                <a href="catalog.html?category=kids&season=all" class="featured">Вся детская одежда →</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="has-mega">
+                        <a href="catalog.html?category=textile">Текстиль ▾</a>
+                        <div class="mega-dropdown">
+                            <div class="mega-column">
+                                <h4>🛁 Полотенца</h4>
+                                <a href="catalog.html?category=textile&type=bath">Банные полотенца</a>
+                                <a href="catalog.html?category=textile&type=baptism">Крестильные наборы</a>
+                                <a href="catalog.html?category=textile&type=kids">Детские полотенца</a>
+                                <a href="catalog.html?category=textile&type=sets">Наборы полотенец</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>🧵 Халаты</h4>
+                                <a href="catalog.html?category=textile&type=kids-robes">Детские халаты</a>
+                                <a href="catalog.html?category=textile&type=women-robes">Женские халаты</a>
+                                <a href="catalog.html?category=textile&type=terry">Махровые халаты</a>
+                                <a href="catalog.html?category=textile&type=all-robes" class="featured">Все халаты →</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>🍽️ Скатерти</h4>
+                                <a href="catalog.html?category=textile&type=oilcloth">Клеенчатые скатерти</a>
+                                <a href="catalog.html?category=textile&type=fabric">Текстильные скатерти</a>
+                                <a href="catalog.html?category=textile&type=pattern">Скатерти с рисунком</a>
+                                <a href="catalog.html?category=textile&type=all" class="featured">Весь текстиль →</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="catalog.html?new=true">Новинки</a></li>
+                    <li><a href="catalog.html?sale=true">Акции</a></li>
+                    <li><a href="catalog.html">Бренды</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+<!-- Хлебные крошки -->
+<div class="container">
+    <nav class="breadcrumbs">
+        <a href="index.html" class="breadcrumb-link">Главная</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">Каталог товаров</span>
+    </nav>
+</div>
+
+<!-- Основной контент каталога -->
+<main class="catalog-main container">
+    <div class="catalog-header">
+        <h1 class="catalog-title">Каталог товаров</h1>
+        <p class="catalog-subtitle">Детская одежда, пуховики и текстиль премиум-класса</p>
+    </div>
+
+    <!-- СЕКЦИЯ ТОВАРОВ НА ВСЮ ШИРИНУ -->
+    <section class="products-section-fullwidth">
+        <!-- Выбранные фильтры -->
+        <div class="active-filters" id="activeFilters" style="display: none;">
+            <!-- Активные фильтры будут добавляться сюда -->
+        </div>
+
+        <!-- Элементы управления С КНОПКОЙ ФИЛЬТРОВ -->
+        <div class="catalog-controls">
+            <div class="controls-left">
+                <button class="filters-btn" onclick="openFiltersModal()">
+                    🔍 Фильтры
+                </button>
+                <span class="products-count">Найдено: <strong id="productsCount">5</strong> товаров</span>
+            </div>
+            <div class="controls-right">
+                <div class="sort-group">
+                    <label for="sortSelect">Сортировка:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="popular">По популярности</option>
+                        <option value="price-asc">По возрастанию цены</option>
+                        <option value="price-desc">По убыванию цены</option>
+                        <option value="newest">Сначала новые</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сетка товаров -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Товары загружаются через JavaScript -->
+        </div>
+
+        <!-- Пагинация -->
+        <div class="pagination" id="pagination">
+            <button class="page-btn prev-btn" disabled>← Назад</button>
+            <div class="page-numbers">
+                <span class="page-number active">1</span>
+                <span class="page-number">2</span>
+                <span class="page-number">3</span>
+            </div>
+            <button class="page-btn next-btn">Вперед →</button>
+        </div>
+    </section>
+</main>
+
+            <!-- Цвета -->
+            <div class="filter-group">
+                <div class="filter-header" onclick="toggleFilterGroup(this)">
+                    🎨 Цвет
+                </div>
+                <div class="filter-content">
+                    <div class="color-filters">
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="black" data-filter="color">
+                            <div class="color-box" style="background: #000000;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="white" data-filter="color">
+                            <div class="color-box" style="background: #ffffff; border: 2px solid #ccc;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="red" data-filter="color">
+                            <div class="color-box" style="background: #dc2626;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="blue" data-filter="color">
+                            <div class="color-box" style="background: #2563eb;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="green" data-filter="color">
+                            <div class="color-box" style="background: #16a34a;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="pink" data-filter="color">
+                            <div class="color-box" style="background: #ec4899;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="purple" data-filter="color">
+                            <div class="color-box" style="background: #9333ea;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="yellow" data-filter="color">
+                            <div class="color-box" style="background: #eab308;"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Размеры -->
+            <div class="filter-group">
+                <div class="filter-header" onclick="toggleFilterGroup(this)">
+                    📏 Размеры
+                </div>
+                <div class="filter-content">
+                    <div class="size-filters">
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="xs" data-filter="size">
+                            <div class="size-box">XS</div>
+                        </label>
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="s" data-filter="size">
+                            <div class="size-box">S</div>
+                        </label>
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="m" data-filter="size">
+                            <div class="size-box">M</div>
+                        </label>
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="l" data-filter="size">
+                            <div class="size-box">L</div>
+                        </label>
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="xl" data-filter="size">
+                            <div class="size-box">XL</div>
+                        </label>
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="xxl" data-filter="size">
+                            <div class="size-box">XXL</div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Бренды -->
+            <div class="filter-group">
+                <div class="filter-header" onclick="toggleFilterGroup(this)">
+                    🏷️ Бренды
+                </div>
+                <div class="filter-content">
+                    <div class="brand-filters">
+                        <label class="brand-option">
+                            <input type="checkbox" class="brand-checkbox" value="ballano" data-filter="brand">
+                            <span>Ballano</span>
+                        </label>
+                        <label class="brand-option">
+                            <input type="checkbox" class="brand-checkbox" value="premium" data-filter="brand">
+                            <span>Ballano Premium</span>
+                        </label>
+                        <label class="brand-option">
+                            <input type="checkbox" class="brand-checkbox" value="kids" data-filter="brand">
+                            <span>Ballano Kids</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="filter-actions">
+                <button class="apply-filters" onclick="applyFilters()">Применить фильтры</button>
+                <button class="clear-filters" onclick="clearAllFilters()">Сбросить</button>
+            </div>
+        </div>
+
+        <!-- Секция товаров на всю ширину -->
+        <section class="products-section-fullwidth">
+            <!-- Выбранные фильтры -->
+            <div class="active-filters" id="activeFilters" style="display: none;">
+                <!-- Активные фильтры будут добавляться сюда -->
+            </div>
+
+            <!-- Элементы управления -->
+            <div class="catalog-controls">
+                <div class="controls-left">
+                    <button class="mobile-filters-btn" onclick="toggleFilters()" style="display: none;">
+                        🔍 Фильтры
+                    </button>
+                    <span class="products-count">Найдено: <strong id="productsCount">5</strong> товаров</span>
+                </div>
+                <div class="controls-right">
+                    <div class="sort-group">
+                        <label for="sortSelect">Сортировка:</label>
+                        <select id="sortSelect" class="sort-select">
+                            <option value="popular">По популярности</option>
+                            <option value="price-asc">По возрастанию цены</option>
+                            <option value="price-desc">По убыванию цены</option>
+                            <option value="newest">Сначала новые</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сетка товаров -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Товары загружаются через JavaScript -->
+            </div>
+
+            <!-- Пагинация -->
+            <div class="pagination" id="pagination">
+                <button class="page-btn prev-btn" disabled>← Назад</button>
+                <div class="page-numbers">
+                    <span class="page-number active">1</span>
+                    <span class="page-number">2</span>
+                    <span class="page-number">3</span>
+                </div>
+                <button class="page-btn next-btn">Вперед →</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Ballano</h4>
+                    <p>Производитель верхней одежды и текстиля. Оптовые поставки и розничные продажи.</p>
+                    <div class="marketplace-links">
+                        <span>Мы на маркетплейсах:</span>
+                        <div class="marketplace-icons">
+                            <span class="marketplace-wb">WB</span>
+                            <span class="marketplace-ozon">OZON</span>
+                            <span class="marketplace-yandex">Яндекс</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Категории</h4>
+                    <a href="catalog.html">Женские пуховики</a>
+                    <a href="catalog.html">Детская верхняя одежда</a>
+                    <a href="catalog.html">Одежда для малышей</a>
+                    <a href="catalog.html">Текстиль и полотенца</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Покупателям</h4>
+                    <a href="#">Оптовым клиентам</a>
+                    <a href="#">Розничным покупателям</a>
+                    <a href="#">Доставка и оплата</a>
+                    <a href="#">Возврат и обмен</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Контакты</h4>
+                    <p>📞 8 (800) 555-35-35</p>
+                    <p>✉️ info@ballano.ru</p>
+                    <p>🕒 Пн-Пт: 9:00-18:00</p>
+                    <p>🏢 Москва, ул. Производственная, 15</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ballano. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Данные товаров с расширенными атрибутами
+        const productsData = [
+            {
+                id: 1,
+                name: "Пуховик женский утепленный с капюшоном",
+                category: "women",
+                price: 3990,
+                wholesalePrice: 3290,
+                oldPrice: 5490,
+                badges: ["new", "hit"],
+                sizes: ["xs", "s", "m", "l"],
+                colors: ["black", "red", "blue"],
+                brand: "ballano",
+                image: "🖼️"
+            },
+            {
+                id: 2,
+                name: "Пуховик детский для девочки с мехом",
+                category: "kids",
+                price: 2490,
+                wholesalePrice: 1990,
+                oldPrice: 3290,
+                badges: ["hit", "discount"],
+                sizes: ["xs", "s", "m"],
+                colors: ["pink", "purple", "white"],
+                brand: "ballano kids",
+                image: "🖼️"
+            },
+            {
+                id: 3,
+                name: "Комплект для малыша 'Медвежонок'",
+                category: "kids",
+                price: 1290,
+                wholesalePrice: 890,
+                oldPrice: null,
+                badges: ["new"],
+                sizes: ["xs"],
+                colors: ["yellow", "green", "blue"],
+                brand: "ballano kids",
+                image: "🖼️"
+            },
+            {
+                id: 4,
+                name: "Полотенце банное махровое 70x140 см",
+                category: "textile",
+                price: 490,
+                wholesalePrice: 290,
+                oldPrice: 690,
+                badges: ["eco"],
+                sizes: [],
+                colors: ["white", "blue", "green"],
+                brand: "ballano",
+                image: "🖼️"
+            },
+            {
+                id: 5,
+                name: "Халат детский махровый с капюшоном",
+                category: "textile",
+                price: 890,
+                wholesalePrice: 590,
+                oldPrice: null,
+                badges: [],
+                sizes: ["xs", "s"],
+                colors: ["pink", "blue", "white"],
+                brand: "ballano kids",
+                image: "🖼️"
+            },
+            {
+                id: 6,
+                name: "Пуховик премиум с натуральным пухом",
+                category: "women",
+                price: 8990,
+                wholesalePrice: 7590,
+                oldPrice: 11990,
+                badges: ["new", "premium"],
+                sizes: ["s", "m", "l", "xl"],
+                colors: ["black", "white", "red"],
+                brand: "ballano premium",
+                image: "🖼️"
+            }
+        ];
+
+        // Переменные для ползунка цены
+        let minPrice = 0;
+        let maxPrice = 50000;
+        let currentMinPrice = 0;
+        let currentMaxPrice = 50000;
+        let isDragging = false;
+        let activeDragThumb = null;
+
+        // Управление выдвижной панелью фильтров
+        function toggleFilters() {
+            const panel = document.getElementById('filtersPanel');
+            const overlay = document.getElementById('filtersOverlay');
+            
+            panel.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Аккордеон для фильтров
+        function toggleFilterGroup(header) {
+            header.classList.toggle('active');
+            const content = header.nextElementSibling;
+            content.classList.toggle('active');
+        }
+
+        // Сброс фильтров
+        function clearAllFilters() {
+            const checkboxes = document.querySelectorAll('#filtersPanel input[type="checkbox"]');
+            checkboxes.forEach(checkbox => checkbox.checked = false);
+            
+            currentMinPrice = minPrice;
+            currentMaxPrice = maxPrice;
+            initPriceSlider();
+            
+            loadProducts(productsData);
+            updateActiveFilters();
+        }
+
+        // Закрытие панели при клике вне её
+        document.addEventListener('click', function(event) {
+            const panel = document.getElementById('filtersPanel');
+            const toggle = document.querySelector('.filters-toggle');
+            const mobileBtn = document.querySelector('.mobile-filters-btn');
+            
+            if (!panel.contains(event.target) && 
+                !toggle.contains(event.target) && 
+                (!mobileBtn || !mobileBtn.contains(event.target)) && 
+                panel.classList.contains('active')) {
+                toggleFilters();
+            }
+        });
+
+        // Инициализация ползунка цены
+        function initPriceSlider() {
+            const slider = document.getElementById('priceSlider');
+            const track = document.getElementById('priceTrack');
+            const minThumb = document.getElementById('priceMinThumb');
+            const maxThumb = document.getElementById('priceMaxThumb');
+            const minInput = document.getElementById('priceMinInput');
+            const maxInput = document.getElementById('priceMaxInput');
+
+            function updateSlider() {
+                const minPercent = ((currentMinPrice - minPrice) / (maxPrice - minPrice)) * 100;
+                const maxPercent = ((currentMaxPrice - minPrice) / (maxPrice - minPrice)) * 100;
+                
+                minThumb.style.left = minPercent + '%';
+                maxThumb.style.left = maxPercent + '%';
+                track.style.left = minPercent + '%';
+                track.style.width = (maxPercent - minPercent) + '%';
+                
+                minInput.value = currentMinPrice;
+                maxInput.value = currentMaxPrice;
+            }
+
+            function getPriceFromPosition(x) {
+                const rect = slider.getBoundingClientRect();
+                const percent = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+                return Math.round(minPrice + percent * (maxPrice - minPrice));
+            }
+
+            function startDrag(thumb) {
+                isDragging = true;
+                activeDragThumb = thumb;
+            }
+
+            function onDrag(e) {
+                if (!isDragging) return;
+                
+                const price = getPriceFromPosition(e.clientX);
+                
+                if (activeDragThumb === minThumb) {
+                    currentMinPrice = Math.min(price, currentMaxPrice - 1000);
+                } else {
+                    currentMaxPrice = Math.max(price, currentMinPrice + 1000);
+                }
+                
+                updateSlider();
+            }
+
+            function stopDrag() {
+                isDragging = false;
+                activeDragThumb = null;
+                applyFilters();
+            }
+
+            // События для ползунков
+            minThumb.addEventListener('mousedown', () => startDrag(minThumb));
+            maxThumb.addEventListener('mousedown', () => startDrag(maxThumb));
+            document.addEventListener('mousemove', onDrag);
+            document.addEventListener('mouseup', stopDrag);
+
+            // События для touch
+            minThumb.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                startDrag(minThumb);
+            });
+            maxThumb.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                startDrag(maxThumb);
+            });
+            document.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                onDrag(e.touches[0]);
+            });
+            document.addEventListener('touchend', stopDrag);
+
+            // События для инпутов
+            minInput.addEventListener('change', (e) => {
+                currentMinPrice = Math.min(parseInt(e.target.value) || 0, currentMaxPrice - 1000);
+                updateSlider();
+                applyFilters();
+            });
+
+            maxInput.addEventListener('change', (e) => {
+                currentMaxPrice = Math.max(parseInt(e.target.value) || maxPrice, currentMinPrice + 1000);
+                updateSlider();
+                applyFilters();
+            });
+
+            updateSlider();
+        }
+
+        function applyFilters() {
+            const selectedCategories = Array.from(document.querySelectorAll('.category-filter:checked'))
+                .map(cb => cb.value);
+            const selectedColors = Array.from(document.querySelectorAll('.color-checkbox:checked'))
+                .map(cb => cb.value);
+            const selectedSizes = Array.from(document.querySelectorAll('.size-checkbox:checked'))
+                .map(cb => cb.value);
+            const selectedBrands = Array.from(document.querySelectorAll('.brand-checkbox:checked'))
+                .map(cb => cb.value);
+            
+            const filteredProducts = productsData.filter(product => {
+                // Фильтр по категории
+                if (selectedCategories.length > 0 && !selectedCategories.includes(product.category)) {
+                    return false;
+                }
+                
+                // Фильтр по цене
+                const clientType = localStorage.getItem('clientType') || 'retail';
+                const productPrice = clientType === 'wholesale' ? product.wholesalePrice : product.price;
+                if (productPrice < currentMinPrice || productPrice > currentMaxPrice) {
+                    return false;
+                }
+                
+                // Фильтр по цветам
+                if (selectedColors.length > 0 && product.colors) {
+                    const hasMatchingColor = selectedColors.some(color => product.colors.includes(color));
+                    if (!hasMatchingColor) {
+                        return false;
+                    }
+                }
+                
+                // Фильтр по размерам
+                if (selectedSizes.length > 0 && product.sizes.length > 0) {
+                    const hasMatchingSize = selectedSizes.some(size => product.sizes.includes(size));
+                    if (!hasMatchingSize) {
+                        return false;
+                    }
+                }
+                
+                // Фильтр по брендам
+                if (selectedBrands.length > 0) {
+                    const hasMatchingBrand = selectedBrands.some(brand => 
+                        product.brand.toLowerCase().includes(brand.toLowerCase())
+                    );
+                    if (!hasMatchingBrand) {
+                        return false;
+                    }
+                }
+                
+                return true;
+            });
+            
+            loadProducts(filteredProducts);
+            updateActiveFilters();
+        }
+
+        function updateActiveFilters() {
+            const activeFiltersContainer = document.getElementById('activeFilters');
+            activeFiltersContainer.innerHTML = '';
+            
+            // Добавляем фильтры по цене
+            if (currentMinPrice > minPrice || currentMaxPrice < maxPrice) {
+                const priceFilter = document.createElement('div');
+                priceFilter.className = 'active-filter-tag';
+                priceFilter.innerHTML = `
+                    💰 ${currentMinPrice}₽ - ${currentMaxPrice}₽
+                    <button class="remove-filter" onclick="resetPriceFilter()">×</button>
+                `;
+                activeFiltersContainer.appendChild(priceFilter);
+            }
+            
+            // Добавляем другие активные фильтры
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            allCheckboxes.forEach(checkbox => {
+                if (!checkbox.classList.contains('category-filter')) {
+                    const filterTag = document.createElement('div');
+                    filterTag.className = 'active-filter-tag';
+                    filterTag.innerHTML = `
+                        ${getFilterDisplayName(checkbox)}
+                        <button class="remove-filter" onclick="removeFilter('${checkbox.value}', '${checkbox.dataset.filter}')">×</button>
+                    `;
+                    activeFiltersContainer.appendChild(filterTag);
+                }
+            });
+            
+            // Показываем/скрываем контейнер активных фильтров
+            activeFiltersContainer.style.display = activeFiltersContainer.children.length > 0 ? 'flex' : 'none';
+        }
+
+        function getFilterDisplayName(checkbox) {
+            const value = checkbox.value;
+            const type = checkbox.dataset.filter;
+            
+            const displayNames = {
+                'color': {
+                    'black': '⚫ Черный',
+                    'white': '⚪ Белый', 
+                    'red': '🔴 Красный',
+                    'blue': '🔵 Синий',
+                    'green': '🟢 Зеленый',
+                    'pink': '🎀 Розовый',
+                    'purple': '🟣 Фиолетовый',
+                    'yellow': '🟡 Желтый'
+                },
+                'size': {
+                    'xs': 'XS',
+                    's': 'S',
+                    'm': 'M', 
+                    'l': 'L',
+                    'xl': 'XL',
+                    'xxl': 'XXL'
+                },
+                'brand': {
+                    'ballano': 'Ballano',
+                    'premium': 'Ballano Premium',
+                    'kids': 'Ballano Kids'
+                }
+            };
+            
+            return displayNames[type]?.[value] || value;
+        }
+
+        function resetPriceFilter() {
+            currentMinPrice = minPrice;
+            currentMaxPrice = maxPrice;
+            initPriceSlider();
+            applyFilters();
+        }
+
+        function removeFilter(value, type) {
+            const checkbox = document.querySelector(`input[value="${value}"][data-filter="${type}"]`);
+            if (checkbox) {
+                checkbox.checked = false;
+                applyFilters();
+            }
+        }
+
+        // Функция для загрузки товаров
+        function loadProducts(products = productsData) {
+            const productsGrid = document.getElementById('productsGrid');
+            const clientType = localStorage.getItem('clientType') || 'retail';
+            const isWholesale = clientType === 'wholesale';
+            
+            productsGrid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Бейджи
+                let badgesHtml = '';
+                if (product.badges.length > 0) {
+                    badgesHtml = '<div class="product-badges">';
+                    product.badges.forEach(badge => {
+                        badgesHtml += `<span class="badge ${badge}">${getBadgeText(badge)}</span>`;
+                    });
+                    badgesHtml += '</div>';
+                }
+                
+                // Цены
+                const currentPrice = isWholesale ? product.wholesalePrice : product.price;
+                const priceHtml = product.oldPrice ? 
+                    `<div class="price retail-price ${!isWholesale ? 'active' : ''}">${formatPrice(currentPrice)}</div>
+                     <div class="price wholesale-price ${isWholesale ? 'active' : ''}">${formatPrice(product.wholesalePrice)}</div>
+                     <div class="old-price">${formatPrice(product.oldPrice)}</div>` :
+                    `<div class="price retail-price ${!isWholesale ? 'active' : ''}">${formatPrice(currentPrice)}</div>
+                     <div class="price wholesale-price ${isWholesale ? 'active' : ''}">${formatPrice(product.wholesalePrice)}</div>`;
+                
+                productCard.innerHTML = `
+                    ${badgesHtml}
+                    <div class="product-image">
+                        <div class="image-placeholder">${product.image}</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Быстрый просмотр</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>${product.name}</h4>
+                        <div class="prices">
+                            ${priceHtml}
+                        </div>
+                        <div class="min-order">
+                            <span class="retail-text ${!isWholesale ? 'active' : ''}">В розницу: 1 шт.</span>
+                            <span class="wholesale-text ${isWholesale ? 'active' : ''}">Оптом: от 10 шт.</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="cart-btn">В корзину</button>
+                            <button class="fav-btn">❤️</button>
+                        </div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Обновляем счетчик товаров
+            document.getElementById('productsCount').textContent = products.length;
+            
+            // Добавляем обработчики событий для кнопок корзины
+            addCartEventListeners();
+        }
+
+        // Вспомогательные функции
+        function getBadgeText(badge) {
+            const badgeTexts = {
+                'new': 'Новинка',
+                'hit': 'Хит',
+                'discount': 'Скидка',
+                'eco': 'Эко',
+                'premium': 'Премиум'
+            };
+            return badgeTexts[badge] || badge;
+        }
+
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + ' ₽';
+        }
+
+        function addCartEventListeners() {
+            const cartButtons = document.querySelectorAll('.cart-btn');
+            const cartCount = document.querySelector('.cart-count');
+            let count = parseInt(cartCount.textContent) || 0;
+            
+            cartButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    count++;
+                    cartCount.textContent = count;
+                    const originalText = this.textContent;
+                    this.textContent = 'Добавлено ✓';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.disabled = false;
+                    }, 2000);
+                });
+            });
+        }
+
+        // Сортировка товаров
+        function sortProducts() {
+            const sortSelect = document.getElementById('sortSelect');
+            
+            sortSelect.addEventListener('change', function() {
+                const sortValue = this.value;
+                let sortedProducts = [...productsData];
+                
+                switch(sortValue) {
+                    case 'price-asc':
+                        sortedProducts.sort((a, b) => a.price - b.price);
+                        break;
+                    case 'price-desc':
+                        sortedProducts.sort((a, b) => b.price - a.price);
+                        break;
+                    case 'newest':
+                        sortedProducts.sort((a, b) => {
+                            const aIsNew = a.badges.includes('new');
+                            const bIsNew = b.badges.includes('new');
+                            return bIsNew - aIsNew;
+                        });
+                        break;
+                    case 'popular':
+                    default:
+                        sortedProducts.sort((a, b) => {
+                            const aIsHit = a.badges.includes('hit');
+                            const bIsHit = b.badges.includes('hit');
+                            return bIsHit - aIsHit;
+                        });
+                        break;
+                }
+                
+                loadProducts(sortedProducts);
+            });
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🛍️ Каталог Ballano загружен');
+            
+            // Инициализируем ползунок цены
+            initPriceSlider();
+            
+            // Загружаем товары
+            loadProducts();
+            
+            // Настраиваем сортировку
+            sortProducts();
+            
+            // Автоматически применяем фильтры при изменении
+            const filterInputs = document.querySelectorAll('#filtersPanel input');
+            filterInputs.forEach(input => {
+                input.addEventListener('change', applyFilters);
+            });
+            
+            // Переключение типа клиента
+            const clientTypeSelect = document.getElementById('clientType');
+            clientTypeSelect.addEventListener('change', function() {
+                const type = this.value;
+                localStorage.setItem('clientType', type);
+                loadProducts();
+            });
+            
+            // Восстановление типа клиента
+            const savedType = localStorage.getItem('clientType') || 'retail';
+            clientTypeSelect.value = savedType;
+
+            // Адаптивность для мобильных
+            if (window.innerWidth <= 768) {
+                document.querySelector('.mobile-filters-btn').style.display = 'inline-block';
+                document.querySelector('.filters-toggle').style.display = 'none';
+            }
+        });
+    </script>
+    <script src="js/components/mega-menu.js"></script>
+    <script src="js/catalog.js"></script>
+<!-- Модальное окно фильтров -->
+<div class="filters-modal" id="filtersModal">
+    <div class="filters-modal-content">
+        <!-- Сюда вставляем ВСЁ содержимое из удаленного filtersPanel -->
+        <!-- То есть все аккордеоны фильтров (цена, категории, цвета, размеры, бренды) -->
+    </div>
+</div>
+<!-- Модальное окно фильтров -->
+<div class="filters-modal" id="filtersModal">
+    <div class="filters-modal-content">
+        <div class="filters-modal-header">
+            <h3>🔍 Фильтры товаров</h3>
+            <button class="filters-modal-close" onclick="closeFiltersModal()">×</button>
+        </div>
+        
+        <div class="filters-modal-body">
+            <!-- Аккордеон фильтров -->
+            <div class="filter-group">
+                <div class="filter-header active" onclick="toggleFilterGroup(this)">
+                    💰 Цена
+                </div>
+                <div class="filter-content active">
+                    <div class="price-slider-container">
+                        <div class="price-slider" id="priceSlider">
+                            <div class="track" id="priceTrack"></div>
+                            <div class="thumb" id="priceMinThumb"></div>
+                            <div class="thumb" id="priceMaxThumb"></div>
+                        </div>
+                        <div class="price-inputs">
+                            <input type="number" class="price-input" id="priceMinInput" value="0" min="0" max="50000">
+                            <span class="price-separator">—</span>
+                            <input type="number" class="price-input" id="priceMaxInput" value="50000" min="0" max="50000">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Категории -->
+            <div class="filter-group">
+                <div class="filter-header active" onclick="toggleFilterGroup(this)">
+                    📁 Категории
+                </div>
+                <div class="filter-content active">
+                    <div class="brand-filters">
+                        <label class="brand-option">
+                            <input type="checkbox" class="brand-checkbox category-filter" value="women" data-filter="category">
+                            <span>Женские пуховики</span>
+                        </label>
+                        <label class="brand-option">
+                            <input type="checkbox" class="brand-checkbox category-filter" value="kids" data-filter="category">
+                            <span>Детская одежда</span>
+                        </label>
+                        <label class="brand-option">
+                            <input type="checkbox" class="brand-checkbox category-filter" value="textile" data-filter="category">
+                            <span>Текстиль</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Цвета -->
+            <div class="filter-group">
+                <div class="filter-header" onclick="toggleFilterGroup(this)">
+                    🎨 Цвет
+                </div>
+                <div class="filter-content">
+                    <div class="color-filters">
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="black" data-filter="color">
+                            <div class="color-box" style="background: #000000;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="white" data-filter="color">
+                            <div class="color-box" style="background: #ffffff; border: 2px solid #ccc;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="red" data-filter="color">
+                            <div class="color-box" style="background: #dc2626;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="blue" data-filter="color">
+                            <div class="color-box" style="background: #2563eb;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="green" data-filter="color">
+                            <div class="color-box" style="background: #16a34a;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="pink" data-filter="color">
+                            <div class="color-box" style="background: #ec4899;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="purple" data-filter="color">
+                            <div class="color-box" style="background: #9333ea;"></div>
+                        </label>
+                        <label class="color-option">
+                            <input type="checkbox" class="color-checkbox" value="yellow" data-filter="color">
+                            <div class="color-box" style="background: #eab308;"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Размеры -->
+            <div class="filter-group">
+                <div class="filter-header" onclick="toggleFilterGroup(this)">
+                    📏 Размеры
+                </div>
+                <div class="filter-content">
+                    <div class="size-filters">
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="xs" data-filter="size">
+                            <div class="size-box">XS</div>
+                        </label>
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="s" data-filter="size">
+                            <div class="size-box">S</div>
+                        </label>
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="m" data-filter="size">
+                            <div class="size-box">M</div>
+                        </label>
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="l" data-filter="size">
+                            <div class="size-box">L</div>
+                        </label>
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="xl" data-filter="size">
+                            <div class="size-box">XL</div>
+                        </label>
+                        <label class="size-option">
+                            <input type="checkbox" class="size-checkbox" value="xxl" data-filter="size">
+                            <div class="size-box">XXL</div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Бренды -->
+            <div class="filter-group">
+                <div class="filter-header" onclick="toggleFilterGroup(this)">
+                    🏷️ Бренды
+                </div>
+                <div class="filter-content">
+                    <div class="brand-filters">
+                        <label class="brand-option">
+                            <input type="checkbox" class="brand-checkbox" value="ballano" data-filter="brand">
+                            <span>Ballano</span>
+                        </label>
+                        <label class="brand-option">
+                            <input type="checkbox" class="brand-checkbox" value="premium" data-filter="brand">
+                            <span>Ballano Premium</span>
+                        </label>
+                        <label class="brand-option">
+                            <input type="checkbox" class="brand-checkbox" value="kids" data-filter="brand">
+                            <span>Ballano Kids</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="filters-modal-footer">
+            <button class="clear-filters-btn" onclick="clearAllFilters()">❌ Сбросить все</button>
+            <button class="apply-filters-btn" onclick="applyFiltersAndClose()">✅ Применить фильтры</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

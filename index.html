@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ballano - Опт и розница верхней одежды и текстиля</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js"></script>
+</head>
+<body>
+    <!-- Верхняя панель доверия -->
+    <div class="trust-panel">
+        <div class="container">
+            <div class="trust-items">
+                <span class="trust-delivery">🚚 Бесплатная доставка от 20 000 ₽</span>
+                <span class="trust-rating">⭐ 4.9/5 рейтинг доверия</span>
+                <span class="trust-secure">🔒 Безопасные платежи</span>
+                <span class="trust-phone">📞 8 (800) 555-35-35</span>
+                <span class="trust-marketplaces">🏪 Есть на Wildberries, Ozon, Яндекс.Маркет</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной хедер -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <h1>Ballano</h1>
+                    <span>Одежда и текстиль оптом и в розницу</span>
+                </div>
+                <div class="client-type">
+                    <select id="clientType">
+                        <option value="retail">Розничный покупатель</option>
+                        <option value="wholesale">Оптовый покупатель</option>
+                    </select>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Поиск пуховиков, одежды...">
+                    <button onclick="performSearch()">Найти</button>
+                </div>
+                <div class="header-actions">
+                    <button class="auth-btn">Вход / Регистрация</button>
+                    <div class="action-icons">
+                        <span class="icon fav-icon">❤️</span>
+                        <span class="icon compare-icon">📊</span>
+                        <span class="icon cart-icon">🛒 <span class="cart-count">0</span></span>
+                    </div>
+                    <a href="admin-access.html" class="admin-access-btn">⚡ Панель управления</a>
+                </div>
+            </div>
+            
+            <!-- Мега-меню -->
+            <nav class="mega-menu">
+                <ul class="main-nav">
+                    <li><a href="index.html">Главная</a></li>
+                    <li class="has-mega">
+                        <a href="catalog.html?category=women">Женские пуховики ▾</a>
+                        <div class="mega-dropdown">
+                            <div class="mega-column">
+                                <h4>👗 По длине</h4>
+                                <a href="catalog.html?category=women&type=short">Короткие</a>
+                                <a href="catalog.html?category=women&type=medium">Средние</a>
+                                <a href="catalog.html?category=women&type=long">Длинные</a>
+                                <a href="catalog.html?category=women&type=demiseason">Демисезонные</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>🎨 По цвету</h4>
+                                <a href="catalog.html?category=women&color=black">Черные</a>
+                                <a href="catalog.html?category=women&color=beige">Бежевые</a>
+                                <a href="catalog.html?category=women&color=blue">Синие</a>
+                                <a href="catalog.html?category=women&color=red">Красные</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>⭐ Премиум</h4>
+                                <a href="catalog.html?category=women&premium=down">С натуральным пухом</a>
+                                <a href="catalog.html?category=women&premium=fur">С мехом</a>
+                                <a href="catalog.html?category=women&premium=designer">Дизайнерские</a>
+                                <a href="catalog.html?category=women&premium=all" class="featured">Все премиум →</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="has-mega">
+                        <a href="catalog.html?category=kids">Детская одежда ▾</a>
+                        <div class="mega-dropdown">
+                            <div class="mega-column">
+                                <h4>🧥 Верхняя одежда</h4>
+                                <a href="catalog.html?category=kids&type=girls">Пуховики для девочек</a>
+                                <a href="catalog.html?category=kids&type=boys">Пуховики для мальчиков</a>
+                                <a href="catalog.html?category=kids&type=jackets">Куртки детские</a>
+                                <a href="catalog.html?category=kids&type=overalls">Комбинезоны</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>👕 Одежда и костюмы</h4>
+                                <a href="catalog.html?category=kids&age=0-2">Для малышей 0-2 года</a>
+                                <a href="catalog.html?category=kids&age=3-6">Для детей 3-6 лет</a>
+                                <a href="catalog.html?category=kids&age=7-12">Для школьников 7-12 лет</a>
+                                <a href="catalog.html?category=kids&type=sets">Комплекты и костюмы</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>🌤️ По сезону</h4>
+                                <a href="catalog.html?category=kids&season=winter">Зимняя коллекция</a>
+                                <a href="catalog.html?category=kids&season=demiseason">Демисезонная</a>
+                                <a href="catalog.html?category=kids&season=spring-autumn">Весна-Осень</a>
+                                <a href="catalog.html?category=kids&season=all" class="featured">Вся детская одежда →</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="has-mega">
+                        <a href="catalog.html?category=textile">Текстиль ▾</a>
+                        <div class="mega-dropdown">
+                            <div class="mega-column">
+                                <h4>🛁 Полотенца</h4>
+                                <a href="catalog.html?category=textile&type=bath">Банные полотенца</a>
+                                <a href="catalog.html?category=textile&type=baptism">Крестильные наборы</a>
+                                <a href="catalog.html?category=textile&type=kids">Детские полотенца</a>
+                                <a href="catalog.html?category=textile&type=sets">Наборы полотенец</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>🧵 Халаты</h4>
+                                <a href="catalog.html?category=textile&type=kids-robes">Детские халаты</a>
+                                <a href="catalog.html?category=textile&type=women-robes">Женские халаты</a>
+                                <a href="catalog.html?category=textile&type=terry">Махровые халаты</a>
+                                <a href="catalog.html?category=textile&type=all-robes" class="featured">Все халаты →</a>
+                            </div>
+                            <div class="mega-column">
+                                <h4>🍽️ Скатерти</h4>
+                                <a href="catalog.html?category=textile&type=oilcloth">Клеенчатые скатерти</a>
+                                <a href="catalog.html?category=textile&type=fabric">Текстильные скатерти</a>
+                                <a href="catalog.html?category=textile&type=pattern">Скатерти с рисунком</a>
+                                <a href="catalog.html?category=textile&type=all" class="featured">Весь текстиль →</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="catalog.html?new=true">Новинки</a></li>
+                    <li><a href="catalog.html?sale=true">Акции</a></li>
+                    <li><a href="catalog.html">Бренды</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Верхняя одежда и текстиль от производителя</h2>
+                <p>Оптовые цены для бизнеса и розничные покупки. Работаем со всеми маркетплейсами</p>
+                <div class="hero-buttons">
+                    <button class="cta-button wholesale-btn">Оптовые закупки</button>
+                    <button class="cta-button retail-btn">Розничный магазин</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Сетка категорий -->
+    <section class="categories">
+        <div class="container">
+            <h3>Основные категории</h3>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">👩‍💼</div>
+                    <span>Женские пуховики</span>
+                    <small>От 3 490 ₽</small>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">👧</div>
+                    <span>Пуховики для девочек</span>
+                    <small>От 2 190 ₽</small>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">👦</div>
+                    <span>Пуховики для мальчиков</span>
+                    <small>От 2 190 ₽</small>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">👶</div>
+                    <span>Одежда для малышей</span>
+                    <small>Комплекты от 890 ₽</small>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🛀</div>
+                    <span>Банные полотенца</span>
+                    <small>От 290 ₽</small>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">👕</div>
+                    <span>Детские халаты</span>
+                    <small>От 590 ₽</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярные товары -->
+    <section class="popular-products">
+        <div class="container">
+            <div class="section-header">
+                <h3>Хиты продаж</h3>
+                <a href="catalog.html" class="view-all">Смотреть все →</a>
+            </div>
+            <div class="pricing-info">
+                <div class="price-type retail-price active" data-type="retail">
+                    <span>Розничные цены</span>
+                </div>
+                <div class="price-type wholesale-price" data-type="wholesale">
+                    <span>Оптовые цены (от 10 шт.)</span>
+                </div>
+            </div>
+            <div class="products-grid">
+                <!-- Товар 1 -->
+                <div class="product-card">
+                    <div class="product-badges">
+                        <span class="badge new">Новинка</span>
+                        <span class="badge hit">Хит</span>
+                    </div>
+                    <div class="product-image">
+                        <div class="image-placeholder">🖼️</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Быстрый просмотр</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Пуховик женский утепленный с капюшоном</h4>
+                        <div class="prices">
+                            <div class="price retail-price active">3 990 ₽</div>
+                            <div class="price wholesale-price">3 290 ₽</div>
+                            <div class="old-price">5 490 ₽</div>
+                        </div>
+                        <div class="min-order">
+                            <span class="retail-text active">В розницу: 1 шт.</span>
+                            <span class="wholesale-text">Оптом: от 10 шт.</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="cart-btn">В корзину</button>
+                            <button class="fav-btn">❤️</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Товар 2 -->
+                <div class="product-card">
+                    <div class="product-badges">
+                        <span class="badge hit">Хит</span>
+                        <span class="badge discount">-25%</span>
+                    </div>
+                    <div class="product-image">
+                        <div class="image-placeholder">🖼️</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Быстрый просмотр</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Пуховик детский для девочки с мехом</h4>
+                        <div class="prices">
+                            <div class="price retail-price active">2 490 ₽</div>
+                            <div class="price wholesale-price">1 990 ₽</div>
+                            <div class="old-price">3 290 ₽</div>
+                        </div>
+                        <div class="min-order">
+                            <span class="retail-text active">В розницу: 1 шт.</span>
+                            <span class="wholesale-text">Оптом: от 15 шт.</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="cart-btn">В корзину</button>
+                            <button class="fav-btn">❤️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Товар 3 -->
+                <div class="product-card">
+                    <div class="product-badges">
+                        <span class="badge new">Новинка</span>
+                    </div>
+                    <div class="product-image">
+                        <div class="image-placeholder">🖼️</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Быстрый просмотр</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Комплект для малыша "Медвежонок"</h4>
+                        <div class="prices">
+                            <div class="price retail-price active">1 290 ₽</div>
+                            <div class="price wholesale-price">890 ₽</div>
+                        </div>
+                        <div class="min-order">
+                            <span class="retail-text active">В розницу: 1 шт.</span>
+                            <span class="wholesale-text">Оптом: от 20 шт.</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="cart-btn">В корзину</button>
+                            <button class="fav-btn">❤️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Товар 4 -->
+                <div class="product-card">
+                    <div class="product-badges">
+                        <span class="badge eco">Эко</span>
+                    </div>
+                    <div class="product-image">
+                        <div class="image-placeholder">🖼️</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Быстрый просмотр</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Полотенце банное махровое 70x140 см</h4>
+                        <div class="prices">
+                            <div class="price retail-price active">490 ₽</div>
+                            <div class="price wholesale-price">290 ₽</div>
+                            <div class="old-price">690 ₽</div>
+                        </div>
+                        <div class="min-order">
+                            <span class="retail-text active">В розницу: 1 шт.</span>
+                            <span class="wholesale-text">Оптом: от 50 шт.</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="cart-btn">В корзину</button>
+                            <button class="fav-btn">❤️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Товар 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="image-placeholder">🖼️</div>
+                        <div class="product-overlay">
+                            <button class="quick-view-btn">Быстрый просмотр</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4>Халат детский махровый с капюшоном</h4>
+                        <div class="prices">
+                            <div class="price retail-price active">890 ₽</div>
+                            <div class="price wholesale-price">590 ₽</div>
+                        </div>
+                        <div class="min-order">
+                            <span class="retail-text active">В розницу: 1 шт.</span>
+                            <span class="wholesale-text">Оптом: от 25 шт.</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="cart-btn">В корзину</button>
+                            <button class="fav-btn">❤️</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="advantages">
+        <div class="container">
+            <h3>Почему выбирают Ballano</h3>
+            <div class="advantages-grid">
+                <div class="advantage">
+                    <div class="advantage-icon">🏭</div>
+                    <h4>Собственное производство</h4>
+                    <p>Прямые поставки без посредников</p>
+                </div>
+                <div class="advantage">
+                    <div class="advantage-icon">📦</div>
+                    <h4>Работа с маркетплейсами</h4>
+                    <p>Уже представлены на WB, Ozon, Яндекс</p>
+                </div>
+                <div class="advantage">
+                    <div class="advantage-icon">💰</div>
+                    <h4>Гибкие цены</h4>
+                    <p>Опт и розница в одном месте</p>
+                </div>
+                <div class="advantage">
+                    <div class="advantage-icon">🚚</div>
+                    <h4>Быстрая отгрузка</h4>
+                    <p>Отгрузка заказов в день оплаты</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Ballano</h4>
+                    <p>Производитель верхней одежды и текстиля. Оптовые поставки и розничные продажи.</p>
+                    <div class="marketplace-links">
+                        <span>Мы на маркетплейсах:</span>
+                        <div class="marketplace-icons">
+                            <span class="marketplace-wb">WB</span>
+                            <span class="marketplace-ozon">OZON</span>
+                            <span class="marketplace-yandex">Яндекс</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Категории</h4>
+                    <a href="catalog.html">Женские пуховики</a>
+                    <a href="catalog.html">Детская верхняя одежда</a>
+                    <a href="catalog.html">Одежда для малышей</a>
+                    <a href="catalog.html">Текстиль и полотенца</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Покупателям</h4>
+                    <a href="#">Оптовым клиентам</a>
+                    <a href="#">Розничным покупателям</a>
+                    <a href="#">Доставка и оплата</a>
+                    <a href="#">Возврат и обмен</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Контакты</h4>
+                    <p>📞 8 (800) 555-35-35</p>
+                    <p>✉️ info@ballano.ru</p>
+                    <p>🕒 Пн-Пт: 9:00-18:00</p>
+                    <p>🏢 Москва, ул. Производственная, 15</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ballano. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функционал мега-меню
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Ballano - Мега-меню активировано');
+            
+            // Поиск
+            window.performSearch = function() {
+                const searchTerm = document.getElementById('searchInput').value.trim();
+                if (searchTerm) {
+                    window.location.href = `catalog.html?search=${encodeURIComponent(searchTerm)}`;
+                } else {
+                    alert('Введите поисковый запрос');
+                }
+            }
+            
+            // Поиск по Enter
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Переключение типа клиента
+            const clientTypeSelect = document.getElementById('clientType');
+            clientTypeSelect.addEventListener('change', function() {
+                const type = this.value;
+                localStorage.setItem('clientType', type);
+                
+                if (type === 'wholesale') {
+                    alert('🔔 Режим оптового покупателя активирован!');
+                    document.querySelector('.price-type.retail-price').classList.remove('active');
+                    document.querySelector('.price-type.wholesale-price').classList.add('active');
+                    
+                    document.querySelectorAll('.price.retail-price').forEach(p => p.classList.remove('active'));
+                    document.querySelectorAll('.price.wholesale-price').forEach(p => p.classList.add('active'));
+                    
+                    document.querySelectorAll('.retail-text').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.wholesale-text').forEach(t => t.classList.add('active'));
+                } else {
+                    document.querySelector('.price-type.wholesale-price').classList.remove('active');
+                    document.querySelector('.price-type.retail-price').classList.add('active');
+                    
+                    document.querySelectorAll('.price.wholesale-price').forEach(p => p.classList.remove('active'));
+                    document.querySelectorAll('.price.retail-price').forEach(p => p.classList.add('active'));
+                    
+                    document.querySelectorAll('.wholesale-text').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.retail-text').forEach(t => t.classList.add('active'));
+                }
+            });
+            
+            // Переключение цен
+            const priceTypes = document.querySelectorAll('.price-type');
+            priceTypes.forEach(type => {
+                type.addEventListener('click', function() {
+                    const priceType = this.dataset.type;
+                    
+                    priceTypes.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    if (priceType === 'wholesale') {
+                        document.querySelectorAll('.price.retail-price').forEach(p => p.classList.remove('active'));
+                        document.querySelectorAll('.price.wholesale-price').forEach(p => p.classList.add('active'));
+                        document.querySelectorAll('.retail-text').forEach(t => t.classList.remove('active'));
+                        document.querySelectorAll('.wholesale-text').forEach(t => t.classList.add('active'));
+                    } else {
+                        document.querySelectorAll('.price.wholesale-price').forEach(p => p.classList.remove('active'));
+                        document.querySelectorAll('.price.retail-price').forEach(p => p.classList.add('active'));
+                        document.querySelectorAll('.wholesale-text').forEach(t => t.classList.remove('active'));
+                        document.querySelectorAll('.retail-text').forEach(t => t.classList.add('active'));
+                    }
+                });
+            });
+            
+            // Корзина
+            const cartButtons = document.querySelectorAll('.cart-btn');
+            const cartCount = document.querySelector('.cart-count');
+            let count = 0;
+            
+            cartButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    count++;
+                    cartCount.textContent = count;
+                    const originalText = this.textContent;
+                    this.textContent = 'Добавлено ✓';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.disabled = false;
+                    }, 2000);
+                });
+            });
+            
+            // Восстановление типа клиента
+            const savedType = localStorage.getItem('clientType') || 'retail';
+            clientTypeSelect.value = savedType;
+            if (savedType === 'wholesale') {
+                document.querySelector('.price-type.retail-price').classList.remove('active');
+                document.querySelector('.price-type.wholesale-price').classList.add('active');
+                document.querySelectorAll('.price.retail-price').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.price.wholesale-price').forEach(p => p.classList.add('active'));
+                document.querySelectorAll('.retail-text').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.wholesale-text').forEach(t => t.classList.add('active'));
+            }
+        });
+    </script>
+</body>
+</html>
